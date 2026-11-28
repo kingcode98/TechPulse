@@ -46,3 +46,4 @@ It fetches RSS items from several tech publications, considers only items from t
 - The bot attributes and links original sources and does not reuse publisher images or full article text.
 - The site contains demo newsletter and ad placeholders; neither is live. Configure real providers, disclosures, privacy policy, and ad-network approval separately.
 - The included static site does not contain a CMS, analytics, or a fact-checking dashboard. The workflow requires a GitHub repository and valid API key; downloading the ZIP alone does not schedule publication.
+- TechPulse deployment connection test
