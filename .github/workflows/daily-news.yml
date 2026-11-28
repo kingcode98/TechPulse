@@ -1,0 +1,34 @@
+name: Publish daily tech news
+on:
+  schedule:
+    - cron: '15 13 * * *' # 13:15 UTC daily
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: techpulse-daily-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate and validate articles
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: gpt-4.1-mini
+        run: python scripts/publish.py
+      - name: Commit new stories
+        run: |
+          if ! git diff --quiet -- articles.json; then
+            git config user.name 'techpulse-bot'
+            git config user.email 'techpulse-bot@users.noreply.github.com'
+            git add articles.json
+            git commit -m 'Publish daily technology news'
+            git push
+          fi
